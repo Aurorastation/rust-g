@@ -42,8 +42,8 @@ jobs:
       - name: Run tests (all features)
         run: cargo test --target i686-pc-windows-msvc --locked --features all
 
-      - name: Build (release) (default features)
-        run: cargo build --target i686-pc-windows-msvc --locked --release
+      - name: Build (release) (default features + poissonnoise)
+        run: cargo build --target i686-pc-windows-msvc --locked --release --features poissonnoise
 
       - uses: actions/upload-artifact@v6
         with:
@@ -71,8 +71,8 @@ jobs:
       - name: Rustfmt
         run: cargo fmt -- --check
 
-      - name: x64 Build (release) (default features)
-        run: cargo build --target x86_64-pc-windows-msvc --features allow_non_32bit --locked --release
+      - name: x64 Build (release) (default features + poissonnoise)
+        run: cargo build --target x86_64-pc-windows-msvc --features allow_non_32bit,poissonnoise --locked --release
 
       - name: Rename x64 artifacts
         run: |
@@ -120,8 +120,8 @@ jobs:
         env:
           BYOND_BIN: /home/runner/BYOND/byond/bin
 
-      - name: Build (release) (default features)
-        run: cargo build --target i686-unknown-linux-gnu --locked --release
+      - name: Build (release) (default features + poissonnoise)
+        run: cargo build --target i686-unknown-linux-gnu --locked --release --features poissonnoise
 
       - uses: actions/upload-artifact@v6
         with:
@@ -158,8 +158,8 @@ jobs:
       - name: x64 Build (Debug) (all features)
         run: cargo build --target x86_64-unknown-linux-gnu --locked --features all,allow_non_32bit
 
-      - name: x64 Build (release) (default features)
-        run: cargo build --target x86_64-unknown-linux-gnu --locked --features allow_non_32bit --release
+      - name: x64 Build (release) (default features + poissonnoise)
+        run: cargo build --target x86_64-unknown-linux-gnu --locked --features allow_non_32bit,poissonnoise --release
 
       - name: Rename x64 artifacts
         run: mv target/x86_64-unknown-linux-gnu/release/librust_g.so target/x86_64-unknown-linux-gnu/release/librust_g64.so
